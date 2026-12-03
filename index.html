@@ -343,6 +343,51 @@
         </div>
     </footer>
 
+    <!-- Popup Informazioni Pranzo e Chiusura Mercoledì -->
+    <div class="popup-info" id="popupInfo">
+        <div class="popup-content">
+            <button class="popup-close" id="popupClose">&times;</button>
+            <h3 class="popup-title">Information</h3>
+            <div class="popup-message">
+                <p class="popup-text"><strong>Lunch (Pranzo):</strong> We offer lunch at 15€</p>
+                <p class="popup-text"><strong>Mercoledì (Wednesday):</strong> We are closed on Wednesdays</p>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        // Mostra il popup al caricamento della pagina
+        document.addEventListener('DOMContentLoaded', function() {
+            const popup = document.getElementById('popupInfo');
+            const closeBtn = document.getElementById('popupClose');
+
+            if (popup) {
+                // Mostra il popup
+                popup.classList.add('show');
+
+                // Chiude il popup al click sul pulsante X
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function() {
+                        popup.classList.remove('show');
+                    });
+                }
+
+                // Chiude il popup al click esterno
+                popup.addEventListener('click', function(e) {
+                    if (e.target === popup) {
+                        popup.classList.remove('show');
+                    }
+                });
+
+                // Chiude il popup premendo ESC
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        popup.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
